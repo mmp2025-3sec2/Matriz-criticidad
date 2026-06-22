@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matriz de Criticidad 966H CAT</title>
+  <link rel="stylesheet" href="formato_matriz_966h.css">
+</head>
+
+<body>
+
+  <header class="encabezado">
+    <div class="logo-izquierdo">
+      <img src="recursos_matriz/logo_cetemin.png" alt="Logo CETEMIN">
+    </div>
+
+    <div class="titulo">
+      <h1>Matriz de Criticidad</h1>
+      <h2>Cargador Frontal 966H CAT</h2>
+      <h3>Serie:RYF01031</h3>
+    </div>
+
+    <div class="logo-derecho">
+      <img src="recursos_matriz/logo_personalizado.png" alt="Logo personalizado">
+    </div>
+  </header>
+
+  <main class="contenedor">
+
+    <section class="presentacion">
+      <h2>Evaluación de Criticidad de Componentes</h2>
+      <p>
+        Esta página presenta la matriz de criticidad aplicada al Cargador Frontal
+        Caterpillar 966H, considerando componentes principales, ponderación,
+        escala de referencia y su inclusión dentro del Programa de Mantenimiento Preventivo.
+      </p>
+    </section>
+
+    <section class="resumen">
+      <div class="tarjeta">
+        <h3>Total de componentes</h3>
+        <p id="totalComponentes">0</p>
+      </div>
+
+      <div class="tarjeta importante">
+        <h3>Importantes</h3>
+        <p id="totalImportantes">0</p>
+      </div>
+
+      <div class="tarjeta regular">
+        <h3>Regulares</h3>
+        <p id="totalRegulares">0</p>
+      </div>
+
+      <div class="tarjeta critico">
+        <h3>Críticos</h3>
+        <p id="totalCriticos">0</p>
+      </div>
+    </section>
+
+    <section class="escala">
+  <h2>Leyenda de Criticidad</h2>
+
+  <p class="texto-leyenda">
+    La criticidad se determina según la ponderación obtenida en la matriz.
+    Mientras mayor sea el puntaje, mayor será la prioridad de atención del componente.
+  </p>
+
+  <div class="tabla-leyenda">
+    <table>
+      <thead>
+        <tr>
+          <th>Rango de ponderación</th>
+          <th>Clasificación</th>
+          <th>Interpretación</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>0 - 8</td>
+          <td><span class="etiqueta opcional">OPCIONAL</span></td>
+          <td>Baja prioridad. Puede atenderse según disponibilidad.</td>
+        </tr>
+
+        <tr>
+          <td>9 - 10</td>
+          <td><span class="etiqueta regular">REGULAR</span></td>
+          <td>Prioridad media. Requiere seguimiento en mantenimiento preventivo.</td>
+        </tr>
+
+        <tr>
+          <td>11 - 15</td>
+          <td><span class="etiqueta importante">IMPORTANTE</span></td>
+          <td>Alta prioridad. Debe considerarse dentro del PMP.</td>
+        </tr>
+
+        <tr>
+          <td>16 a más</td>
+          <td><span class="etiqueta critico">CRÍTICO</span></td>
+          <td>Muy alta prioridad. Requiere control inmediato y seguimiento estricto.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="filtros">
+  <input type="text" id="buscador" placeholder="Buscar componente o N° de parte...">
+
+  <select id="filtroCriticidad">
+    <option value="TODOS">Todas las criticidades</option>
+    <option value="CRITICO">Crítico</option>
+    <option value="IMPORTANTE">Importante</option>
+    <option value="REGULAR">Regular</option>
+    <option value="OPCIONAL">Opcional</option>
+  </select>
+
+  <button onclick="limpiarFiltros()">Limpiar filtros</button>
+  <button onclick="window.print()">Imprimir</button>
+
+</section>
+<section class="tarjetas-movil" id="tarjetasMovil">
+</section>
+    <section class="tabla-contenedor">
+      <table>
+        <thead>
+          <tr>
+            <th>Ítem</th>
+            <th>N° de Parte</th>
+            <th>Componente</th>
+            <th>Pond.</th>
+            <th>Criticidad</th>
+            <th>PMP</th>
+          </tr>
+        </thead>
+
+        <tbody id="cuerpoTabla">
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>CETEMIN - Matriz de Criticidad 966H CAT</p>
+  </footer>
+
+  <script src="datos_matriz_966h.js"></script>
+</body>
+</html>
